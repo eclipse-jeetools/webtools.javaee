@@ -241,6 +241,7 @@ public class J2EEVersionUtil {
 			case J2EEVersionConstants.JEE_8_0_ID:
 				return J2EEVersionConstants.EJB_3_2_ID;
 			case J2EEVersionConstants.JEE_10_0_ID:
+			case J2EEVersionConstants.JEE_11_0_ID:
                 return J2EEVersionConstants.EJB_4_0_ID;				
 		}
 		// default
@@ -288,6 +289,7 @@ public class J2EEVersionUtil {
 			case J2EEVersionConstants.JEE_8_0_ID:
 				return J2EEVersionConstants.JCA_1_7_ID;
 			case J2EEVersionConstants.JEE_10_0_ID:
+			case J2EEVersionConstants.JEE_11_0_ID:
                 return J2EEVersionConstants.JCA_2_1_ID;	
 		}
 		// default

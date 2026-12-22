@@ -43,6 +43,7 @@ public class JavaEEQuickPeek implements J2EEVersionConstants {
 	private static final String SIMPLE_APPLICATION_SCHEMA_8 = lastSegment(J2EEConstants.APPLICATION_SCHEMA_8);
 	private static final String SIMPLE_APPLICATION_SCHEMA_9 = lastSegment(J2EEConstants.APPLICATION_SCHEMA_9);
 	private static final String SIMPLE_APPLICATION_SCHEMA_10 = lastSegment(J2EEConstants.APPLICATION_SCHEMA_10);
+	private static final String SIMPLE_APPLICATION_SCHEMA_11 = lastSegment(J2EEConstants.APPLICATION_SCHEMA_11);
 	private static final String SIMPLE_EJBJAR_SCHEMA_2_1 = lastSegment(J2EEConstants.EJBJAR_SCHEMA_2_1);
 	private static final String SIMPLE_EJBJAR_SCHEMA_3_0 = lastSegment(J2EEConstants.EJBJAR_SCHEMA_3_0);
 	private static final String SIMPLE_EJBJAR_SCHEMA_3_1 = lastSegment(J2EEConstants.EJBJAR_SCHEMA_3_1);
@@ -240,8 +241,18 @@ public class JavaEEQuickPeek implements J2EEVersionConstants {
 						version = J2EEVersionConstants.JEE_9_0_ID;
 					} else if (schemaName.indexOf(SIMPLE_APPLICATION_SCHEMA_10) != -1) {
                         version = J2EEVersionConstants.JEE_10_0_ID;
+                    } else if (schemaName.indexOf(SIMPLE_APPLICATION_SCHEMA_11) != -1) {
+                        version = J2EEVersionConstants.JEE_11_0_ID;
                     }
 				}
+                if (version == UNSET && J2EEConstants.JAKARTAEE10_NS_URL.equals(namespace)) {
+                    String declaredVersion = handler.getRootAttributes().getValue("version"); //$NON-NLS-1$
+                    if (J2EEVersionConstants.VERSION_11_TEXT.equals(declaredVersion)) {
+                        version = J2EEVersionConstants.JEE_11_0_ID;
+                    } else if (J2EEVersionConstants.VERSION_10_TEXT.equals(declaredVersion)) {
+                        version = J2EEVersionConstants.JEE_10_0_ID;
+                    }
+                }
 				break;
 			case EJB_TYPE:
 				if (publicID != null && systemID != null) {
