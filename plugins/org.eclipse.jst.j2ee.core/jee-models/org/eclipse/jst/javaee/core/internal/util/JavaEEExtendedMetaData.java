@@ -95,7 +95,11 @@ public class JavaEEExtendedMetaData extends BasicExtendedMetaData {
 				if (a != null)
 				{
 					version = a.getVersion();
-					if(J2EEVersionConstants.VERSION_10_TEXT.equals(version)) {
+					if(J2EEVersionConstants.VERSION_11_TEXT.equals(version)) {
+                        uri = J2EEConstants.APPLICATION_SCHEMA_LOC_11;
+                        javaeeUri = J2EEConstants.JAKARTAEE10_NS_URL;
+                    }
+                    else if(J2EEVersionConstants.VERSION_10_TEXT.equals(version)) {
                         uri = J2EEConstants.APPLICATION_SCHEMA_LOC_10;
                         javaeeUri = J2EEConstants.JAKARTAEE10_NS_URL;
                     }

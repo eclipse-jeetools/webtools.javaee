@@ -143,7 +143,8 @@ public class ArchiveWrapper {
 					jqp.getJavaEEVersion() == JavaEEQuickPeek.JEE_7_0_ID || 
 					jqp.getJavaEEVersion() == JavaEEQuickPeek.JEE_8_0_ID ||
 					jqp.getJavaEEVersion() == JavaEEQuickPeek.JEE_9_0_ID ||
-					jqp.getJavaEEVersion() == JavaEEQuickPeek.JEE_10_0_ID ){
+					jqp.getJavaEEVersion() == JavaEEQuickPeek.JEE_10_0_ID ||
+                    jqp.getJavaEEVersion() == JavaEEQuickPeek.JEE_11_0_ID ){
 				try {
 					Application application = (Application) archive.getModelObject();
 					List modules = application.getModules();
@@ -188,7 +189,8 @@ public class ArchiveWrapper {
 				jqp.getJavaEEVersion() == JavaEEQuickPeek.JEE_7_0_ID ||
 				jqp.getJavaEEVersion() == JavaEEQuickPeek.JEE_8_0_ID || 
 				jqp.getJavaEEVersion() == JavaEEQuickPeek.JEE_9_0_ID ||
-				jqp.getJavaEEVersion() == JavaEEQuickPeek.JEE_10_0_ID){
+				jqp.getJavaEEVersion() == JavaEEQuickPeek.JEE_10_0_ID ||
+                    jqp.getJavaEEVersion() == JavaEEQuickPeek.JEE_11_0_ID){
 			List<IArchiveResource> resources = archive.getArchiveResources();
 			for (IArchiveResource resource : resources) {
 				if (resource.getType() != IArchiveResource.DIRECTORY_TYPE) {
@@ -297,7 +299,8 @@ public class ArchiveWrapper {
 					earJQP.getJavaEEVersion() == JavaEEQuickPeek.JEE_7_0_ID ||
 					earJQP.getJavaEEVersion() == JavaEEQuickPeek.JEE_8_0_ID || 
 					earJQP.getJavaEEVersion() == JavaEEQuickPeek.JEE_9_0_ID || 
-					earJQP.getJavaEEVersion() == JavaEEQuickPeek.JEE_10_0_ID ){
+					earJQP.getJavaEEVersion() == JavaEEQuickPeek.JEE_10_0_ID ||
+                    earJQP.getJavaEEVersion() == JavaEEQuickPeek.JEE_11_0_ID ){
 				try {
 					Application application = (Application) earArchive.getModelObject();
 					String moduleName = archive.getPath().toString();
@@ -359,7 +362,7 @@ public class ArchiveWrapper {
 		try {
 			JavaEEQuickPeek jqp = JavaEEArchiveUtilities.INSTANCE.getJavaEEQuickPeek(ejbWrapper.archive);
 			String clientJarName = null;
-			if(jqp.getVersion() == JavaEEQuickPeek.EJB_3_0_ID || jqp.getVersion() == JavaEEQuickPeek.EJB_3_1_ID || jqp.getVersion() == JavaEEQuickPeek.EJB_3_2_ID){
+			if(jqp.getVersion() == JavaEEQuickPeek.EJB_3_0_ID || jqp.getVersion() == JavaEEQuickPeek.EJB_3_1_ID || jqp.getVersion() == JavaEEQuickPeek.EJB_3_2_ID || jqp.getVersion() == JavaEEQuickPeek.EJB_4_0_ID){
 				if(ejbWrapper.archive.containsArchiveResource(new Path(J2EEConstants.EJBJAR_DD_URI))){
 					org.eclipse.jst.javaee.ejb.EJBJar edd = (org.eclipse.jst.javaee.ejb.EJBJar) ejbWrapper.archive.getModelObject();
 					clientJarName = edd.getEjbClientJar();

@@ -156,5 +156,6 @@ public interface J2EEVersionConstants {
 	public String VERSION_8_TEXT        = "8";	//$NON-NLS-1$
 	public String VERSION_9_TEXT        = "9";	//$NON-NLS-1$
 	public String VERSION_10_TEXT        = "10"; //$NON-NLS-1$
+	public String VERSION_11_TEXT        = "11"; //$NON-NLS-1$
 					
 }

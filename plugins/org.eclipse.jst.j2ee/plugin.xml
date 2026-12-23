@@ -482,7 +482,17 @@
         </and>
       </constraint>
       <group-member id="modules"/>     
-    </project-facet-version>    
+    </project-facet-version>
+
+    <project-facet-version facet="jst.ear" version="11.0">
+      <constraint>
+        <and>
+          <conflicts group="modules"/>
+          <conflicts facet="jst.java"/>
+        </and>
+      </constraint>
+      <group-member id="modules"/>
+    </project-facet-version>
             
     <action facet="jst.ear" type="INSTALL" id="jst.ear.install">
       <delegate class="org.eclipse.jst.j2ee.project.facet.EarFacetInstallDelegate"/>

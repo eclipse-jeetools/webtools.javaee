@@ -15,6 +15,7 @@ public class HeaderParserTests extends BaseTestCase {
         TestSuite suite = new TestSuite();
         suite.addTestSuite(HeaderParserTests.class);
         suite.addTestSuite(Servlet61HeaderTest.class);
+        suite.addTestSuite(Ear11HeaderTest.class);
         suite.addTest(Ear50ImportHeaderTest.suite());
         suite.addTest(JEEFromArchiveHeaderTest.suite());
         suite.addTest(NormalizeSchemaLocationTest.suite());

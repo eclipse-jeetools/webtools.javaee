@@ -548,8 +548,11 @@ public abstract class J2EEArtifactImportDataModelProvider extends AbstractDataMo
 		}
 
 		IRuntime runtime = (IRuntime)getProperty(IFacetProjectCreationDataModelProperties.FACET_RUNTIME);
-        // Descriptor-free web archives use the highest supported web facet.
-        // Leave the existing defaults for other module types unchanged.
+        // Use the newest supported EAR or web facet for descriptor-free archives.
+        if (archiveType == JavaEEQuickPeek.APPLICATION_TYPE
+                && (runtime == null || runtime.supports(IJ2EEFacetConstants.ENTERPRISE_APPLICATION_110))) {
+            return new JavaEEQuickPeek(JavaEEQuickPeek.APPLICATION_TYPE, J2EEVersionConstants.JEE_11_0_ID);
+        }
         if (archiveType == JavaEEQuickPeek.WEB_TYPE
                 && (runtime == null || runtime.supports(IJ2EEFacetConstants.DYNAMIC_WEB_61))) {
             return new JavaEEQuickPeek(JavaEEQuickPeek.WEB_TYPE, J2EEVersionConstants.WEB_6_1_ID);
