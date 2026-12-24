@@ -36,7 +36,6 @@ import org.eclipse.jst.j2ee.componentcore.J2EEModuleVirtualArchiveComponent;
 import org.eclipse.jst.j2ee.componentcore.util.EARVirtualComponent;
 import org.eclipse.jst.j2ee.internal.ICommonEMFModule;
 import org.eclipse.jst.j2ee.internal.J2EEConstants;
-import org.eclipse.jst.j2ee.internal.J2EEVersionConstants;
 import org.eclipse.jst.j2ee.internal.common.classpath.J2EEComponentClasspathUpdater;
 import org.eclipse.jst.j2ee.internal.componentcore.JavaEEBinaryComponentHelper;
 import org.eclipse.jst.j2ee.internal.plugin.J2EEPlugin;
@@ -104,7 +103,6 @@ public class AddComponentToEnterpriseApplicationOp extends CreateReferenceCompon
 			IVirtualComponent sourceComp = (IVirtualComponent) model.getProperty(ICreateReferenceComponentsDataModelProperties.SOURCE_COMPONENT);
 			final IEARModelProvider earModel = (IEARModelProvider)ModelProviderManager.getModelProvider(sourceComp.getProject());
 			final IVirtualComponent ear = (IVirtualComponent) this.model.getProperty(ICreateReferenceComponentsDataModelProperties.SOURCE_COMPONENT);
-			final IProject earpj = ear.getProject();
 			se = StructureEdit.getStructureEditForWrite(sourceComp.getProject());
 				
 			if (earModel != null) {
@@ -175,7 +173,7 @@ public class AddComponentToEnterpriseApplicationOp extends CreateReferenceCompon
 												ref.setDependentObject((EObject)mod);
 											if (JavaEEProjectUtilities.isStaticWebProject(wc.getProject())
 													|| JavaEEProjectUtilities.isDynamicWebComponent(wc)) {
-												updateContextRoot(earpj, wc, mod);
+												updateContextRoot(wc, mod);
 											}
 											Resource theResource = ((EObject)mod).eResource();
 											if (theResource != null)
@@ -212,13 +210,8 @@ public class AddComponentToEnterpriseApplicationOp extends CreateReferenceCompon
 		}
 	}
 
-	private void updateContextRoot(final IProject earpj, final IVirtualComponent wc,
+	private void updateContextRoot(final IVirtualComponent wc,
 			ICommonModule mod) {
-		String earDDVersion = JavaEEProjectUtilities.getJ2EEDDProjectVersion(earpj);
-		boolean useNewModel = earDDVersion.equals(J2EEVersionConstants.VERSION_5_0_TEXT) || 
-				earDDVersion.equals(J2EEVersionConstants.VERSION_6_0_TEXT) || 
-				earDDVersion.equals(J2EEVersionConstants.VERSION_7_0_TEXT) ||
-				earDDVersion.equals(J2EEVersionConstants.VERSION_8_0_TEXT);
 		String contextroot = null;
 		if (wc.isBinary()) {
 			IPath path = wc.getAdapter(IPath.class);
@@ -228,33 +221,17 @@ public class AddComponentToEnterpriseApplicationOp extends CreateReferenceCompon
 		if (contextroot == null) {
 			contextroot = wc.getProject().getName();
 		}
-		if (useNewModel) {
-			if (mod instanceof Module) {
-				// safety check
-				Web web = ((Module) mod).getWeb();
-				web.setContextRoot(contextroot);
-			}
-		}
-		else {
-			if (JavaEEProjectUtilities.isStaticWebProject(wc.getProject())
-					|| JavaEEProjectUtilities.isDynamicWebComponent(wc)) {
-				if (mod instanceof WebModule) {
-					((WebModule) mod).setContextRoot(contextroot);
-				}
-			}
+		if (mod instanceof Module) {
+			((Module) mod).getWeb().setContextRoot(contextroot);
+		} else if (mod instanceof WebModule) {
+			((WebModule) mod).setContextRoot(contextroot);
 		}
 	}
 	
 	protected ICommonModule createNewModule(IVirtualComponent wc, String name) {
 		ICommonModule newModule = null;
 		final IVirtualComponent ear = (IVirtualComponent) this.model.getProperty(ICreateReferenceComponentsDataModelProperties.SOURCE_COMPONENT);
-		final IProject earpj = ear.getProject();
-		
-		String earDDVersion = JavaEEProjectUtilities.getJ2EEDDProjectVersion(earpj);
-		boolean useNewModel = earDDVersion.equals(J2EEVersionConstants.VERSION_5_0_TEXT) || 
-				earDDVersion.equals(J2EEVersionConstants.VERSION_6_0_TEXT) || 
-				earDDVersion.equals(J2EEVersionConstants.VERSION_7_0_TEXT) || 
-				earDDVersion.equals(J2EEVersionConstants.VERSION_8_0_TEXT);
+		boolean useNewModel = JavaEEProjectUtilities.isJEEComponent(ear, JavaEEProjectUtilities.DD_VERSION);
 		
 		if (wc.isBinary()){
 			//[Bug 299549] open and cache archive using the DISCRIMINATE_MAIN_CLASS
@@ -276,7 +253,7 @@ public class AddComponentToEnterpriseApplicationOp extends CreateReferenceCompon
 				webModule.setUri(name);
 				newModule = (ICommonModule)webModule;
 			}
-			updateContextRoot(earpj, wc, newModule);
+			updateContextRoot(wc, newModule);
 			return newModule;
 		} else if (JavaEEProjectUtilities.isEJBComponent(wc)) {
 			if (useNewModel) {

@@ -36,6 +36,7 @@ public class AllTests extends TestSuite {
         addTest(EARExportOperationTest.suite());
         addTest(EARImportOperationTest.suite());
         addTest(EARProjectCreationOperationTest.suite());
+        addTestSuite(EARSelectedModulesTest.class);
     }
     
 }
